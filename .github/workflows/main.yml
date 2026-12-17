@@ -13,6 +13,8 @@ jobs:
         with:
           gradle-version: 8.7
       - run: unzip -o ./*.zip -d project
+      - run: |
+          echo "dependencies { implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') }" >> project/android_project/app/build.gradle
       - run: gradle -p project/android_project assembleDebug
       - uses: actions/upload-artifact@v4
         with:
